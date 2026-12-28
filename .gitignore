@@ -1,0 +1,17 @@
+# Local test material and converted media
+/local-media/
+/tmp/
+*-horizon.mp4
+*.insv
+*.lrv
+*.dng
+
+# Local settings and desktop metadata
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

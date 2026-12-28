@@ -4,19 +4,20 @@
 
 Ho realizzato Horizon con l’aiuto dell’intelligenza artificiale per aprire una foto o un video panoramico, guardarmi intorno e capire come la fotocamera ha registrato la scena. Il lettore è racchiuso in un solo file HTML e si usa dal telefono o dal computer. Puoi provarlo subito con il lago alpino incluso nella pagina.
 
-[**Apri nel browser**](https://patch-inc.github.io/horizon-180-360/) · [Scarica HTML](https://github.com/Patch-inc/horizon-180-360/releases/download/web-2026-12-27/Horizon-180-360-mobile.html) · [Note e checksum](https://github.com/Patch-inc/horizon-180-360/releases/tag/web-2026-12-27)
+[**Apri nel browser**](https://patch-inc.github.io/horizon-180-360/) · [Scarica HTML](https://github.com/Patch-inc/horizon-180-360/releases/download/web-2026-12-28/Horizon-180-360.html) · [Note e checksum](https://github.com/Patch-inc/horizon-180-360/releases/tag/web-2026-12-28)
 
 ![Il lago alpino nella visuale a 360°](screenshots/lake.png)
 
 ## Provalo in un minuto
 
-1. Su GitHub scegli **Code → Download ZIP**, estrai l’archivio e apri [`index.html`](index.html) con un browser moderno. Se il telefono mostra solo un’anteprima, scegli **Apri nel browser**. Non devi installare o compilare nulla.
+1. Segui il collegamento **Apri nel browser** qui sopra oppure scarica `Horizon-180-360.html` e aprilo in un browser moderno. Se hai scaricato lo ZIP dei sorgenti, estrailo e apri [`index.html`](index.html). Non devi installare o compilare nulla.
 2. Seleziona **Esplora il lago**. Trascina il panorama per guardarti intorno, allarga due dita per ingrandire e premi **R** o il pulsante **Centra visuale** per tornare al punto di partenza.
-3. Scegli **Apri file** oppure trascina una foto o un video sulla pagina. Horizon apre un file alla volta.
+3. Premi **Rotazione automatica**, il pulsante con le frecce circolari vicino al mirino, per fare un giro del lago. Tocca o trascina l’immagine per fermarti. Il comando compare solo nei panorami completi a 360°.
+4. Scegli **Apri file** oppure trascina una foto o un video sulla pagina. Horizon apre un file alla volta.
 
 Per verificare come si muove la visuale, scegli **Visuale → Apri la griglia di prova a 360°**. Trascina fino a vedere **FRONTE**, **DESTRA**, **DIETRO** e **SINISTRA**, poi guarda in alto e in basso. La griglia sostituisce il contenuto aperto.
 
-Il menu con il globo offre 18 lingue. Al primo avvio l’interfaccia è in italiano. In alcune lingue i messaggi tecnici rimangono in inglese.
+Le immagini della guida mostrano l’interfaccia in inglese. Al primo avvio Horizon si apre in italiano. Dal menu con il globo puoi scegliere tra 18 lingue. Alcuni messaggi tecnici rimangono in inglese. Il browser memorizza la tua scelta se il salvataggio locale è attivo.
 
 <details>
 <summary>La griglia di prova a 360°</summary>
@@ -27,7 +28,7 @@ Il menu con il globo offre 18 lingue. Al primo avvio l’interfaccia è in itali
 
 ## Quale formato scelgo?
 
-Parti da **Visuale → Interpretazione del file → Automatica**. Se la scena appare deformata o sdoppiata, scegli **Mostra originale** e osserva il fotogramma intero. Per scegliere l’impostazione corretta contano sia l’angolo di ripresa sia la disposizione delle immagini.
+Parti da **Visuale → Interpretazione del file → Automatica**. Se la scena appare deformata o sdoppiata, scegli **Mostra originale** e osserva il fotogramma intero. Con **Mostra panorama** ritrovi il formato e l’occhio selezionati. Usa la tabella per decidere se cambiare impostazione.
 
 | Cosa vedi nell’originale | Impostazione da provare |
 | --- | --- |
@@ -52,15 +53,15 @@ Per esempio, un fotogramma da 3840 × 1920 pixel può contenere un solo panorama
 | Centrare la visuale e ripristinare lo zoom | **R** |
 | Schermo intero | **F** |
 | Riprodurre o mettere in pausa un video | **Barra spaziatrice** |
-| Saltare di 10 secondi | **← / →** |
+| Saltare di 10 secondi quando la durata è nota | **← / →** |
 | Disattivare o riattivare l’audio | **M** |
 
-Se una scorciatoia non risponde, chiudi i pannelli aperti e fai clic sul panorama. In **Visuale** puoi raddrizzare una ripresa inclinata con **Rotazione dell’orizzonte**. In **Aspetto** puoi scegliere il tema chiaro o scuro, oppure impostare gli orari del cambio automatico in base all’ora locale.
+Se una scorciatoia non risponde, chiudi i pannelli aperti e fai clic sul panorama. In **Visuale** puoi raddrizzare una ripresa inclinata con **Rotazione dell’orizzonte**. In **Aspetto** puoi scegliere il tema chiaro o scuro, oppure impostare gli orari del cambio automatico in base all’ora locale. Se sul dispositivo hai attivato la riduzione del movimento, lo zoom e il ritorno al centro sono immediati.
 
 ## File, qualità e conversione
 
-- **Foto.** Il browser decodifica JPEG, PNG, WebP e AVIF. Quando apri un DNG, Horizon avvia lo sviluppo RAW. Se fallisce, puoi provare l’anteprima JPEG incorporata, quando presente. La sua risoluzione può essere inferiore a quella dell’originale.
-- **Video.** Il lettore accetta file MP4, M4V, MOV, WebM, MKV e AVI. La riproduzione dipende dai codec disponibili nel browser. In **File e qualità** trovi il codec rilevato, la risoluzione decodificata, le dimensioni della texture e, quando disponibili, i fotogrammi persi.
+- **Foto.** Il browser decodifica JPEG, PNG, WebP e AVIF. Quando apri un DNG, Horizon avvia lo sviluppo RAW. Se fallisce, puoi provare l’anteprima JPEG incorporata anche offline. Se la prima è illeggibile, Horizon cerca le successive. La risoluzione può essere inferiore a quella dell’originale.
+- **Video.** Il lettore accetta file MP4, M4V, MOV, WebM, MKV e AVI. La riproduzione dipende dai codec disponibili nel browser. Apri **File e qualità** durante la riproduzione per controllare codec, risoluzione e dimensioni della texture. Se il browser fornisce i dati sui fotogrammi, i contatori si aggiornano a pannello aperto.
 - **Grafica lenta o instabile.** Prova la qualità **Leggera**, poi porta **Risoluzione dell’immagine** a 4096 o 2048 pixel. La prima impostazione regola quanti pixel vengono disegnati sullo schermo. La seconda ridimensiona la copia usata per la visualizzazione e lascia intatto l’originale. Horizon usa WebGL e, se necessario, può passare a una modalità Canvas a risoluzione ridotta.
 
 **Converti video** è una funzione sperimentale. Se il codec video è incompatibile, scegli **Converti in H.264 + AAC**. Se il video si vede e il problema riguarda solo l’audio, **Copia video + converti audio** conserva il flusso video. Il convertitore usa la prima traccia video e la prima traccia audio disponibile. Esclude i sottotitoli e le tracce aggiuntive.
@@ -84,9 +85,15 @@ Il repository rimanda a questi componenti facoltativi tramite URL. Le licenze in
 
 Nel file HTML trovi l’interfaccia, gli stili, il codice JavaScript, gli shader per la grafica, l’immagine del lago e il generatore della griglia di prova. Il lettore cerca i metadati standard GPano/XMP nei JPEG, Spherical Video V1/V2 nei file MP4 o MOV e le informazioni sulla proiezione nelle intestazioni Matroska o WebM. Quando i dati sono compatibili, può applicare ritaglio, orientamento e disposizione degli occhi.
 
-Se mancano i metadati, nome del file e dimensioni del fotogramma forniscono solo indizi. Con intestazioni molto grandi, XMP esteso o più tracce video può servire una scelta manuale. Questa scelta esclude il ritaglio e l’orientamento ricavati dai metadati. Per ripristinarli, seleziona **Rileggi formato**.
+Se mancano i metadati, nome del file e dimensioni del fotogramma forniscono solo indizi. Per esempio, `360p` da solo indica una risoluzione. Una foto quadrata con `180` nel nome può contenere una sola vista. Horizon tiene conto anche dei metadati stereo che indicano l’occhio destro come prima immagine. Nelle foto GPano ritagliate, il centro della visuale resta dentro la zona ripresa. Ai bordi possono comparire le parti non fotografate.
+
+Con intestazioni molto grandi, XMP esteso o più tracce video può servire una scelta manuale. Questa scelta esclude il ritaglio e l’orientamento ricavati dai metadati. Per ripristinarli, seleziona **Rileggi formato**.
 
 Horizon supporta i panorami equirettangolari e la proiezione fisheye equidistante ideale per i contenuti a 180°. L’uscita è SDR a 8 bit. Il lettore non offre modalità WebXR per visori, controlli con i sensori di movimento, unione delle lenti, geometrie VR180 calibrate o uscita HDR nativa.
+
+## Le prove dell’aggiornamento del 28 dicembre
+
+Le prove in Chromium su Linux hanno coperto WebGL e Canvas 2D, gesti touch simulati e controlli di impaginazione in tutte le 18 lingue su otto larghezze fra 320 e 844 pixel. I test hanno usato file sintetici JPEG, DNG, MP4 e WebM, inclusi tre video stereo con l’occhio destro memorizzato per primo. Restano da verificare l’apertura diretta dall’app File di iOS e la riproduzione su telefoni fisici.
 
 ## Come ho usato l’intelligenza artificiale
 

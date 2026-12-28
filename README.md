@@ -4,16 +4,17 @@
 
 I built Horizon with the help of AI so I could open a panoramic photo or video, look around and check how the camera stored the scene. The viewer runs in a single HTML file on a phone or computer. You can try it with the built-in Alpine lake before opening any of your own files.
 
-[**Open in browser**](https://patch-inc.github.io/horizon-180-360/) · [Download HTML](https://github.com/Patch-inc/horizon-180-360/releases/download/web-2026-12-27/Horizon-180-360-mobile.html) · [Release notes and checksums](https://github.com/Patch-inc/horizon-180-360/releases/tag/web-2026-12-27)
+[**Open in browser**](https://patch-inc.github.io/horizon-180-360/) · [Download HTML](https://github.com/Patch-inc/horizon-180-360/releases/download/web-2026-12-28/Horizon-180-360.html) · [Release notes and checksums](https://github.com/Patch-inc/horizon-180-360/releases/tag/web-2026-12-28)
 
 ![Built-in Alpine lake in 360° view](screenshots/lake.png)
 
 ## Try it in a minute
 
-1. Download the repository with **Code → Download ZIP**, extract it and open [`index.html`](index.html) in a modern browser. If your phone opens a file preview, choose **Open in browser**. No installation or build step is required.
-2. The interface starts in Italian. Use the globe marked **IT** and select **English**. The menu offers 18 languages. Some technical messages appear in English across languages.
+1. Follow **Open in browser** above or download `Horizon-180-360.html` and open it in a modern browser. If you downloaded the source ZIP, extract it and open [`index.html`](index.html). No installation or build step is required.
+2. The screenshots show the English interface. On first launch, click the globe marked **IT** and select **English** from the 18 languages available. Horizon remembers your choice when browser storage is enabled.
 3. Select **Explore the lake**. Drag to turn around, pinch to zoom and press **R** or the center button to return to the starting view.
-4. Choose **Open file** or drop a photo or video onto the page. Horizon opens one file at a time.
+4. Select **Auto-rotate**, the circular arrows beside the crosshair, to take a slow tour of the lake. Tap or drag the image to stop. This control appears only for complete 360° panoramas.
+5. Choose **Open file** or drop a photo or video onto the page. Horizon opens one file at a time.
 
 To check the direction of movement, open **View → Open the 360° test grid**. Drag until you see **FRONT**, **RIGHT**, **BACK** and **LEFT**, then look up and down. This replaces the current view with a test pattern.
 
@@ -26,7 +27,7 @@ To check the direction of movement, open **View → Open the 360° test grid**. 
 
 ## Which format should I choose?
 
-Start with **View → File interpretation → Automatic**. If the scene looks stretched or doubled, choose **Show original** and check the whole frame. The right setting depends on both the field of view and the arrangement of the images.
+Start with **View → File interpretation → Automatic**. If the scene looks stretched or doubled, choose **Show original** and check the whole frame. **Show panorama** restores your previous format and eye selection. Use the table below to decide whether to override the automatic choice.
 
 | What the original contains | Setting to try |
 | --- | --- |
@@ -51,15 +52,15 @@ For example, a 3840 × 1920 frame could hold either a single 360° panorama or t
 | Center the view and reset zoom | **R** |
 | Full screen | **F** |
 | Play or pause a video | **Space** |
-| Skip 10 seconds | **← / →** |
+| Skip 10 seconds when the duration is known | **← / →** |
 | Mute or unmute | **M** |
 
-If a shortcut does nothing, close any open panel and click the panorama. In **View**, use **Horizon rotation** to level a tilted scene. In **Appearance**, choose a light or dark theme or schedule both using your device’s clock.
+If a shortcut does nothing, close any open panel and click the panorama. In **View**, use **Horizon rotation** to level a tilted scene. In **Appearance**, choose a light or dark theme or schedule both using your device’s clock. If you enable reduced motion on your device, zoom and recentering take effect immediately.
 
 ## Files, quality and conversion
 
-- **Photos.** JPEG, PNG, WebP and AVIF use the browser’s image decoder. Opening a DNG starts RAW development. If that fails, try the embedded JPEG preview when available. It can be smaller than the original.
-- **Videos.** Horizon accepts MP4, M4V, MOV, WebM, MKV and AVI files. Playback depends on the codecs available to the browser. Check **File & quality** for detected codecs, decoded dimensions, texture size and, where available, dropped frames.
+- **Photos.** JPEG, PNG, WebP and AVIF use the browser’s image decoder. Opening a DNG starts RAW development. If that fails, you can still try an embedded JPEG preview offline. Horizon checks the next preview if the first is unreadable. A preview can be smaller than the original.
+- **Videos.** Horizon accepts MP4, M4V, MOV, WebM, MKV and AVI files. Playback depends on the codecs available to the browser. Open **File & quality** during playback to check the codec, decoded dimensions and texture size. Frame counters update while the panel is open if the browser reports them.
 - **Slow or unstable rendering.** Try **Light** view quality, then reduce **Image resolution** to 4096 or 2048 pixels. The first setting changes the number of pixels drawn on screen. The second scales the display copy and leaves the original intact. Horizon uses WebGL and can fall back to a lower-resolution Canvas renderer.
 
 **Convert video** is experimental. Choose **Convert to H.264 + AAC** if the video codec is unsupported. If the video already plays and only the audio needs conversion, **Copy video + convert audio** preserves the video stream. The converter uses the first video track and the first audio track, if present. It skips subtitles and extra tracks.
@@ -83,9 +84,15 @@ The repository references these optional engines by URL. Their licenses apply to
 
 The HTML contains the interface, styles, JavaScript, rendering shaders, lake image and test grid generator. The player reads standard GPano/XMP from JPEG files, Spherical Video V1/V2 from MP4 or MOV files and projection headers from Matroska or WebM. It can apply crop, orientation and eye layout from supported metadata.
 
-When metadata is missing, the filename and frame dimensions provide hints. Large headers, extended XMP or multiple video tracks may require a manual choice. Manual format selection bypasses metadata-based orientation and cropping. Choose **Read format again** to restore automatic detection.
+When metadata is missing, the filename and frame dimensions provide hints. For example, `360p` alone describes a resolution. A square photo with `180` in the filename may be a single view. Horizon also accounts for right-eye-first stereo metadata. For cropped GPano photos, it keeps the center of the view within the photographed area. Uncaptured areas may still appear at the edges.
+
+Large headers, extended XMP or multiple video tracks may require a manual choice. Manual format selection bypasses metadata-based orientation and cropping. Choose **Read format again** to restore automatic detection.
 
 Horizon supports equirectangular panoramas and an ideal equidistant fisheye projection for 180° content. Output is 8-bit SDR. The viewer has no WebXR headset mode, motion-sensor controls, lens stitching, calibrated VR180 mesh support or native HDR output.
+
+## Tests for the December 28 update
+
+The tests in Chromium on Linux covered WebGL and Canvas 2D, simulated touch gestures and layouts in all 18 languages at eight widths from 320 to 844 pixels. The synthetic JPEG, DNG, MP4 and WebM samples included three stereo videos with the right eye stored first. Opening files directly from the iOS Files app and playback on physical phones remain unverified.
 
 ## How I used AI
 
